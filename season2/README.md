@@ -21,7 +21,7 @@ Every model used by this season, with its exact revision, or an honest TBD. If a
 
 | Role | Model | Where it runs | Revision pin |
 |------|-------|---------------|--------------|
-| Generator | `nvidia/Qwen3.8-Flash-Next-FP4-Local` | DGX Spark (128GB), vLLM, NVIDIA recipe flag `--language-model-only`, concurrency 8 during eval runs | TBD (verify at build) |
+| Generator | `nvidia/Qwen3.8-Flash-Next-FP4-Local` | DGX Spark (128GB), vLLM (docker, NVIDIA recipe: `--language-model-only`, MTP spec decode 4 tokens, fp8 kv cache, b12x MoE backend), concurrency 8 during eval runs | `3c1a551a78413644741ed0057952b51e4d9df940` (verified 2026-12-20, pinned by hash; endpoint bearer-token auth) |
 | Judge (free text only) | Gemma 4 12B QAT (primary candidate); Gemma 3 12B-class instruct (comparison candidate) | M5 Pro MacBook (48GB) | TBD (pinned after 20-case calibration; the judge must not be from the generator's model family, that is the self-preference problem) |
 | Embeddings | TBD small model | MacBook | TBD |
 | Reranker | TBD small cross-encoder | MacBook | TBD |

@@ -26,6 +26,7 @@ Start from these paths. Do not search the disk for them.
 ## Environment (verify at first use; do not assume)
 
 - **Generator:** `nvidia/Qwen3.8-Flash-Next-FP4-Local` on the DGX Spark (128GB), served with vLLM using the NVIDIA recipe flag `--language-model-only`, concurrency 8 during eval runs. HF revision hash is pinned in `season2/README.md`; the plan's verify-at-build list governs.
+- **Spark access:** ssh alias `Virinchi` (NVIDIA Sync ssh_config, hostname `virinci.local`). The vLLM container is managed by `~/run-vllm.sh` on the Spark; the endpoint API key lives in `~/.vllm_api_key` there, and the Mac-side harness key file is `~/.config/agentic-ai/spark_key` (never committed, never printed).
 - **Judge:** a small NON-Qwen-family instruct model, local on the M5 Pro MacBook (48GB). Family difference from the generator is a hard rule (self-preference bias). Calibrated against 20 hand-labeled cases; agreement archived.
 - **Embeddings + reranker:** small local models on the Mac, revisions pinned.
 - **Cloud baseline:** exactly one cloud model (small/fast tier) used only for baselines and a ~20% judge cross-check sample. No other cloud dependencies.
