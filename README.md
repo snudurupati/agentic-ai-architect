@@ -4,13 +4,13 @@
 
 ![Season 2 brochure](./season2/SEASON2-BROCHURE.png)
 
-Season 1, the frozen curriculum below, answered "can a data engineer learn to build an agent". Season 2 answers the questions an interviewer actually asks, and most candidates can't: how wrong does your agent get, what does it do at a customer's site when a tool times out, who audited it, and what does each request cost.
+Enterprises run agent demos in an afternoon and still cannot ship one to a customer a year later. The gap is evidence, not capability: nobody can show how often the agent is right, what happens when a tool times out mid-request, who audited what it read, and what each request costs.
 
-I take the Data Contract Validator agent from Season 1 and, one week at a time, give it an enterprise property. A 25-case golden dataset (a fixed set of test cases with expected answers) plus an eval harness with deterministic scoring, a calibrated LLM judge and OpenTelemetry tracing, and baseline numbers for the local model against a single cloud API (W1). Retrieval tested on identical queries (W2). Crash recovery and approval gates (W3). Least privilege with audit trails (W4). Three compute tiers measured and routed per task (W5). A customer-ready demo with a review deck to close (W6).
+Season 2 closes that gap for one working agent, a data contract validator built in Season 1, against the constraints of a US regulated financial-services customer (hypothetical, labeled as such). Over six weeks it gains, in order: measured quality from a 25-case benchmark with a calibrated LLM judge and OpenTelemetry tracing; retrieval tested on identical queries; crash recovery and approval gates; least-privilege access with audit trails; three compute tiers measured and routed per task; and a customer-ready demo with a review deck.
 
-Everything hangs on two rules, and you will hear both in every video. Every number in a video, post, or README comes from an archived run in `season2/*/results/`, commands included, so a number with no archived run does not exist. And the customer I build toward, a US regulated financial-services firm that cannot send data to third-party clouds, is hypothetical, labeled as one everywhere.
+Two rules hold the whole thing accountable, and they appear in every artifact. Every published number comes from an archived run in `season2/*/results/`, commands included, so a number with no archived run does not exist. And the customer scenario is hypothetical, labeled everywhere it appears.
 
-I am a data architect who ships and measures agents. Start at [season2/README.md](./season2/README.md).
+Start at [season2/README.md](./season2/README.md). The Season 1 curriculum below is the frozen history the agent came from.
 
 ---
 
