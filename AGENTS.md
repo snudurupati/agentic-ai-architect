@@ -7,8 +7,15 @@ Working notes for AI coding agents in this repo. Single source of truth for agen
 Two seasons, one evolving agent.
 
 - **Season 1 (published, frozen):** the 8-week "Data Engineer to AI Architect" learning series. Folders `00_agentic_data_engineer` through `08_graph_substrate_capstone`, plus `cirriculum/`. History, not a working area.
-- **Season 2 (active, Dec 15 2026 - Jan 24 2027):** a 6-week public portfolio build for an Applied AI Architect role. Spine: "The agent that worked on my laptop: six weeks making it survive an enterprise." The Season 1 Data Contract Validator agent is the evolving system. Weekly output: 1 video (15-25 min) + 1 LinkedIn post (250-350 words) + 1 interview story.
-- The author is a senior data engineer (18+ yrs) with Databricks pre-sales background, building in public. Positioning line, used in README and posts: **"data architect who ships and measures agents."** Claim no software-engineering depth that the repo and videos do not show.
+- **Season 2 (active, Dec 15 2026 - Jan 24 2027):** a 6-week public build of the Season 1 Data Contract Validator agent into an enterprise-ready system, documented as a product. The private motivation (an Applied AI Architect job search informed by the 92-JD research) is spent market input: it shaped the roadmap and is never referenced in any public-facing artifact. Weekly output: 1 video (15-25 min) + 1 LinkedIn post (250-350 words) + 1 interview story.
+- The author is a senior data engineer (18+ yrs) with Databricks pre-sales background, building in public. Claim no software-engineering depth that the repo and videos do not show.
+
+## Public-facing doctrine (mandatory, all public artifacts: READMEs, banners, infographics, brochure, video overlays, posts)
+
+- Every public artifact reads as documentation for a real product a practitioner would use, written the way product docs are written at work: the customer's problem, what ships, evidence, commands. Never as a portfolio pitch.
+- Banned in public: self-branding taglines (including "data architect who ships and measures agents"), "portfolio" framing, build-journey cadence ("six weeks making it survive", "every week ships"), any interviewer/hiring-manager/candidate reference, and the JD-research motivation. First-person voice is allowed for engineering narrative ("we measured", "run 3 drifted"), never for self-promotion.
+- The spine phrase may appear only as the internal working title of the series (private docs, video file names), not as public marketing copy.
+- Public also includes git history: commit messages and PR titles are written as if a customer is reading them (they are). Never announce a reframe from an older public framing; state only what the change delivers.
 
 ## Where things live
 

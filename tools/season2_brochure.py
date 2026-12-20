@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""External-facing Season 2 brochure (portfolio series). Publishable: no internal research
-references, business language, infographic style. Script lives in repo, output published from repo."""
+"""External-facing Season 2 brochure. Publishable: no internal research references,
+product documentation language, infographic style. Script lives in repo, output published from repo."""
 from PIL import Image, ImageDraw, ImageFont
 
 S = 2
@@ -70,22 +70,24 @@ def text(xy, s, f, fill, anchor=None):
 
 # ---------- hero ----------
 rect((-10, -10, W + 10, 240), fill=NAVY, radius=0)
-text((74, 46), "PUBLIC PORTFOLIO SERIES  ·  DEC 2026 - JAN 2027", F["kicker"], "#7D93BF")
-text((74, 76), "The agent that worked on my laptop.", F["title"], "#FFFFFF")
-text((74, 148), "Six weeks making it survive an enterprise.", F["sub"], "#A5B4FC")
-text((74, 188), "One production-style AI agent, engineered in public, one enterprise property at a time.", F["secsub"], "#8FA3C8")
-# positioning chip (right)
-cl = '"data architect who ships'
-cr = 'and measures agents."'
-cw = max(tl(cl, F["chip"]), tl(cr, F["chip"])) + 44
-rect((W - 74 - cw, 62, W - 74, 148), fill="#1B2A4A", outline="#31456E", width=2, radius=12)
-text((W - 74 - cw / 2, 84), cl, F["chip"], "#E2E8F0", anchor="mm")
-text((W - 74 - cw / 2, 112), cr, F["chip"], "#E2E8F0", anchor="mm")
-text((W - 74, 166), "APPLIED AI · DATA + AGENT ENGINEERING", F["kicker"], "#7D93BF", anchor="rm")
+text((74, 46), "ENTERPRISE-READY AI AGENT  ·  REFERENCE BUILD  ·  DEC 2026 - JAN 2027", F["kicker"], "#7D93BF")
+text((74, 76), "Data Contract Validator.", F["title"], "#FFFFFF")
+text((74, 148), "A production AI agent engineered to enterprise requirements.", F["sub"], "#A5B4FC")
+text((74, 188), "Measured quality, grounded retrieval, recovery under failure, governed access, per-request economics.", F["secsub"], "#8FA3C8")
+# constraints chip (right)
+cl = 'Built to the constraints of a'
+cr = 'US regulated financial-services'
+cr2 = 'customer (hypothetical).'
+cw = max(tl(cl, F["chip"]), tl(cr, F["chip"]), tl(cr2, F["chip"])) + 44
+rect((W - 74 - cw, 56, W - 74, 154), fill="#1B2A4A", outline="#31456E", width=2, radius=12)
+text((W - 74 - cw / 2, 78), cl, F["chip"], "#E2E8F0", anchor="mm")
+text((W - 74 - cw / 2, 102), cr, F["chip"], "#E2E8F0", anchor="mm")
+text((W - 74 - cw / 2, 126), cr2, F["chip"], "#E2E8F0", anchor="mm")
+text((W - 74, 166), "NVIDIA DGX SPARK · APPLE SILICON · DATABRICKS SERVERLESS", F["kicker"], "#7D93BF", anchor="rm")
 
 # ---------- section label ----------
-text((74, 276), "THE SIX-WEEK PATH", F["sec"], INK)
-text((74, 312), "Each week adds one enterprise property to the same agent. Nothing is rebuilt; each step is measured, versioned, and published with its code.", F["secsub"], MUTED)
+text((74, 276), "THE DEPLOYMENT-READINESS PATH", F["sec"], INK)
+text((74, 312), "Each phase adds one enterprise property to the same agent. Nothing is rebuilt; every step is measured, versioned, and published with its code and runs.", F["secsub"], MUTED)
 
 # ---------- staircase ----------
 BW, GAP = 252, 28
@@ -196,7 +198,7 @@ for i, (ic, t, b) in enumerate(BADGES):
 
 # ---------- footer ----------
 rect((-10, H - 60, W + 10, H + 10), fill=NAVY, radius=0)
-text((74, H - 30), "Every metric ships with its reproducible run.", F["foot"], "#A5B4FC", anchor="lm")
+text((74, H - 30), "Every published number is an archived run with its command, in season2/*/results/.", F["foot"], "#A5B4FC", anchor="lm")
 text((W - 74, H - 30), "github.com/snudurupati/agentic-ai-architect", F["foot"], "#8FA3C8", anchor="rm")
 
 img = img.resize((W, H), Image.LANCZOS)

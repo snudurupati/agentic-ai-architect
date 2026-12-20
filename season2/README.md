@@ -1,6 +1,6 @@
-# The agent that worked on my laptop
+# Data Contract Validator
 
-Six weeks making it survive an enterprise. A season-long build, in public, of one production-style AI agent for a US regulated financial-services customer (hypothetical, labeled as such in every artifact).
+A production-style AI agent that validates data contracts for a US regulated financial-services customer (hypothetical, labeled as such in every artifact), engineered to enterprise requirements on NVIDIA DGX Spark, Apple silicon, and Databricks serverless. This repository is its engineering record: what was measured, how, with what, and what broke.
 
 ![Season 2 brochure](./SEASON2-BROCHURE.png)
 
@@ -48,5 +48,3 @@ Embedding and reranking are separate small models from the generator: they turn 
 ## Status
 
 Week 1 in progress. Eval harness, benchmark, and baseline runs land in [01-infra-evals](./01-infra-evals/) as they are archived; serving configs are documented in [serving/spark-vllm.md](./01-infra-evals/serving/spark-vllm.md).
-
-Data architect who ships and measures agents.

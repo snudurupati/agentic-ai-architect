@@ -1,16 +1,16 @@
 # The Agentic AI Architect
 
-## Season 2 (Dec 15, 2026 - Jan 24, 2027): The agent that worked on my laptop, six weeks making it survive an enterprise
+## Season 2 (Dec 15, 2026 - Jan 24, 2027): Data Contract Validator, engineered to enterprise requirements
 
 ![Season 2 brochure](./season2/SEASON2-BROCHURE.png)
 
 Enterprises run agent demos in an afternoon and still cannot ship one to a customer a year later. The gap is evidence, not capability: nobody can show how often the agent is right, what happens when a tool times out mid-request, who audited what it read, and what each request costs.
 
-Season 2 closes that gap for one working agent, a data contract validator built in Season 1, against the constraints of a US regulated financial-services customer (hypothetical, labeled as such). Over six weeks it gains, in order: measured quality from a 25-case benchmark with a calibrated LLM judge and OpenTelemetry tracing; retrieval tested on identical queries; crash recovery and approval gates; least-privilege access with audit trails; three compute tiers measured and routed per task; and a customer-ready demo with a review deck.
+Season 2 closes that gap for one working agent, a data contract validator built in Season 1, against the constraints of a US regulated financial-services customer (hypothetical, labeled as such). It gains, in order: measured quality from a 25-case benchmark with a calibrated LLM judge and OpenTelemetry tracing; retrieval tested on identical queries; crash recovery and approval gates; least-privilege access with audit trails; three compute tiers measured and routed per task; and a customer-ready demo with a review deck.
 
-Two rules hold the whole thing accountable, and they appear in every artifact. Every published number comes from an archived run in `season2/*/results/`, commands included, so a number with no archived run does not exist. And the customer scenario is hypothetical, labeled everywhere it appears.
+Two rules hold the whole thing accountable. Every published number comes from an archived run in `season2/*/results/`, commands included, so a number with no archived run does not exist. And the customer scenario is hypothetical, labeled everywhere it appears.
 
-Start at [season2/README.md](./season2/README.md). The Season 1 curriculum below is the frozen history the agent came from.
+Start at [season2/README.md](./season2/README.md). The Season 1 curriculum below is the engineering history of this agent.
 
 ---
 
