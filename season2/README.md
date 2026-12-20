@@ -1,16 +1,12 @@
 # Data Contract Validator
 
-A production-style AI agent that validates data contracts for a US regulated financial-services customer (hypothetical, labeled as such in every artifact), engineered to enterprise requirements on NVIDIA DGX Spark, Apple silicon, and Databricks serverless. This repository is its engineering record: what was measured, how, with what, and what broke.
+A production-style AI agent that validates data contracts for a US regulated financial-services firm (hypothetical, labeled as such everywhere it appears), engineered to enterprise requirements on NVIDIA DGX Spark, Apple silicon, and Databricks serverless.
 
-![Season 2 brochure](./SEASON2-BROCHURE.png)
-
-## The problem this builds against
-
-Enterprises can run an agent demo in an afternoon and still cannot put one in front of a customer a year later. The blocker is not capability, it is evidence. Nobody can show, with numbers, how often the agent is right, what it does when a tool times out mid-request, who audited what it read, and what each request costs at three different compute tiers. Each week of this season produces one piece of that evidence for a data contract validation agent, with the code, the runs, and the commands behind every figure.
+Enterprises can run a POC in an afternoon, but they can’t productionize one because nobody measured it. Before an agent touches customer data, someone has to answer four questions with numbers: how often is it right, what does it do when a tool dies mid-request, who audited what it read, and what does each request cost. This season answers them once, in public, for one agent. The repo is where the measurements live, not where they are described.
 
 ## What ships each week
 
-The agent itself never gets rebuilt. Each week adds one property it has to survive, in the order a real deployment review would demand them.
+The agent itself never gets rebuilt. Each week adds one property a real deployment review would ask for, in that order.
 
 | Week | Folder | Property added | Deliverable |
 |------|--------|----------------|-------------|
@@ -21,14 +17,14 @@ The agent itself never gets rebuilt. Each week adds one property it has to survi
 | W5 | [05-economics](./05-economics/) | Priced and routed | Measured cost and throughput per compute tier, request router, TCO sheet |
 | W6 | [06-presales](./06-presales/) | Customer ready | Discovery doc, architecture review deck, eval report, live demo |
 
-## Reproducibility standard
+## The reproducibility standard
 
-The repo is the record of the measurements, not a description of them.
+Two rules, and they hold everywhere.
 
-- Every published number comes from an archived run in a `results/` folder with its raw logs and the exact command that produced it. A figure with no archived run does not exist and will not appear in any video, post, or document.
-- Verdict and classification tasks are scored with deterministic checks. An LLM judge scores free-text answers only, from a different model family than the generator to avoid self-preference, with its agreement against 20 hand-labeled cases published beside any judge score.
-- The target customer is hypothetical and labeled as such wherever it appears.
-- Known limits of the platform (Databricks Free Edition: serverless only, no GPU serving, quota-capped) are stated wherever they shaped a result.
+- Every published number comes from an archived run in a `results/` folder with its raw logs and the exact command that produced it. A number with no archived run does not exist, and it will not appear in any video, post, or document.
+- The customer is hypothetical and labeled as such. Known limits of the platform (Databricks Free Edition: serverless only, no GPU serving, quota-capped) are stated wherever they shaped a result.
+
+Scoring details, because they are part of the evidence: verdict and classification tasks get deterministic checks. The LLM judge scores free text only, it comes from a different model family than the generator so it can’t rate its own family kindly, and its agreement with 20 hand-labeled cases is published next to any judge score.
 
 ## Models and revision pins
 

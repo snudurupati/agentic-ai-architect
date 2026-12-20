@@ -4,15 +4,29 @@
 
 ![Season 2 brochure](./season2/SEASON2-BROCHURE.png)
 
-Every enterprise I know is standing in the same room right now. The VP of Analytics has an AI budget that gets larger every quarter and a demonstration pile that never becomes a deployment. The CDW team is being asked to bring agents into the house while the house itself, the platform that took fifteen years and serious money to build, still runs on pipelines and BI reports, which is the right architecture for the world it was built for. The fear is on both sides of the room. One side is spending millions on AI promises without seeing a return and can no longer explain the spend. The other side watches competitors move and worries the head start is being spent down. And the barrier to walking through feels enormous, so most teams never walk through.
+Enterprises have an AI adoption mandate, but they are struggling with it. The VP of Analytics has an AI budget that grows every quarter, but the team is struggling to move past the POC and productionize AI use cases. The CDW team is being asked to onboard AI agents on a platform built to feed and run BI reports, which took 15 years and a serious budget to stand up.
 
-Nobody in that room is slow, and nobody is wrong to be careful. The barrier is real, and it is mostly an evidence problem: before an agent can touch customer data, someone has to be able to say how often it is right, what it does when a tool dies mid-request, who audited what it read, and what each request costs. Almost nobody measures, so almost nobody can answer, so the demos stay demos.
+The anxiety to succeed is on both sides of the aisle. While one is spending millions on AI promises without seeing any ROI, the other is watching competitors make a move. The barrier to entry seems so enormous that some teams are just standing on the sidelines, waiting for something to give.
 
-I believe agentic AI is the next architecture for enterprise data, the way warehouses were the last one, and I believe an enterprise should be able to see that building standing before it pays for the ground. This repo is that building, built once, properly, in public, so a team like yours can walk in through the front door. The vehicle is the Data Contract Validator: the first honest check of whether enterprise data is ready for agents at all. Then, one property at a time, the things an enterprise deployment requires of any agent. Measured quality on a fixed 25-case benchmark with a calibrated LLM judge and OpenTelemetry traces. Retrieval tested head-to-head on identical queries. Crash recovery and approval gates. Least-privilege access with audit trails. Three compute tiers measured and routed per task. The customer it is shaped for, a US regulated financial-services firm, is hypothetical and labeled as such; the engineering is not.
+The barrier is formidable, and it’s an evidence problem. Before an agent can touch customer data, someone has to be able to say how often it is right, what it does when a tool dies mid-request, who audited what it read, and what each request costs. POCs skimp on the evidence so the demos stay demos.
 
-What you get from this season, in one line: a complete working blueprint of an enterprise-grade AI agent, the eval harness, the judge, the audit trail, the cost model and every config behind them, all running on hardware you can buy today, so your team can take the first step into agentic AI without breaking the bank.
+I believe agentic AI is the next architecture for enterprise data, the way warehouses were the last one, and I believe an enterprise should be able to use agentic AI and see ROI from it too. This repo attempts to lower that barrier to entry, and the vehicle is the Data Contract Validator. A first honest check of whether enterprise data is ready for agents at all, including what an enterprise deployment requires of any agent. 
 
-Two rules keep this honest, and they hold everywhere in the repo. Every published number comes from an archived run in `season2/*/results/`, commands included, so a number with no archived run does not exist. And the customer scenario is hypothetical, labeled everywhere it appears.
+* Measured quality on a fixed 25-case benchmark with a calibrated LLM judge and OpenTelemetry traces. Retrieval tested head-to-head on identical queries. 
+* Crash recovery and approval gates. Least-privilege access with audit trails. 
+* Three compute tiers measured and routed per task. 
+* Based on a hypothetical US-regulated financial-services firm.
+
+Season 2 includes: 
+
+* a complete working blueprint of an enterprise-grade AI agent, 
+* the eval harness, 
+* the judge, 
+* the audit trail, 
+* the cost model and 
+* every config behind them, 
+
+All running on local hardware so your team can make the first move into agentic AI without breaking the bank.
 
 Start at [season2/README.md](./season2/README.md). The Season 1 curriculum below is the engineering history of this agent.
 
