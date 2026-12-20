@@ -7,3 +7,4 @@ __pycache__/
 *.dat
 07_continued_pre_training/adapters.safetensors/0000*
 07_continued_pre_training/data/
+.DS_Store

@@ -1,4 +1,20 @@
-# The Agentic AI Architect: 8-Week Curriculum
+# The Agentic AI Architect
+
+## Season 2 (Dec 15, 2026 - Jan 24, 2027): The agent that worked on my laptop, six weeks making it survive an enterprise
+
+![Season 2 brochure](./season2/SEASON2-BROCHURE.png)
+
+Season 1, the frozen curriculum below, answered "can a data engineer learn to build an agent". Season 2 answers the questions an interviewer actually asks, and most candidates can't: how wrong does your agent get, what does it do at a customer's site when a tool times out, who audited it, and what does each request cost.
+
+I take the Data Contract Validator agent from Season 1 and, one week at a time, give it an enterprise property. A 25-case golden dataset (a fixed set of test cases with expected answers) plus an eval harness with deterministic scoring, a calibrated LLM judge and OpenTelemetry tracing, and baseline numbers for the local model against a single cloud API (W1). Retrieval tested on identical queries (W2). Crash recovery and approval gates (W3). Least privilege with audit trails (W4). Three compute tiers measured and routed per task (W5). A customer-ready demo with a review deck to close (W6).
+
+Everything hangs on two rules, and you will hear both in every video. Every number in a video, post, or README comes from an archived run in `season2/*/results/`, commands included, so a number with no archived run does not exist. And the customer I build toward, a US regulated financial-services firm that cannot send data to third-party clouds, is hypothetical, labeled as one everywhere.
+
+I am a data architect who ships and measures agents. Start at [season2/README.md](./season2/README.md).
+
+---
+
+## Season 1 (frozen): The Agentic AI Architect, 8-Week Curriculum
 
 **From Data Engineer to AI Systems Architect.**
 
