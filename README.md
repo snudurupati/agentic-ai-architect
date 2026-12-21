@@ -1,6 +1,6 @@
 # The Agentic AI Architect
 
-## Season 2 (Dec 15, 2026 - Jan 24, 2027): Data Contract Validator, engineered to enterprise requirements
+## Season 2 (Dec 15, 2026 - Jan 24, 2027): Metric Trust Auditor, engineered to enterprise requirements
 
 ![Season 2 brochure](./season2/SEASON2-BROCHURE.png)
 
@@ -10,7 +10,7 @@ The anxiety to succeed is on both sides of the aisle. While one is spending mill
 
 The barrier is formidable, and it’s an evidence problem. Before an agent can touch customer data, someone has to be able to say how often it is right, what it does when a tool dies mid-request, who audited what it read, and what each request costs. POCs skimp on the evidence so the demos stay demos.
 
-I believe agentic AI is the next architecture for enterprise data, the way warehouses were the last one, and I believe an enterprise should be able to use agentic AI and see ROI from it too. This repo attempts to lower that barrier to entry, and the vehicle is the Data Contract Validator. A first honest check of whether enterprise data is ready for agents at all, including what an enterprise deployment requires of any agent. 
+I believe agentic AI is the next architecture for enterprise data, the way warehouses were the last one, and I believe an enterprise should be able to use agentic AI and see ROI from it too. This repo attempts to lower that barrier to entry, and the vehicle is the Metric Trust Auditor. Three dashboards say three different revenues, the certified definition sits unread in a YAML, and the number leadership quotes drifts from the query that produced it. The auditor returns a verdict per metric with the mismatch in exact cents, cited sources, and a drafted repair, every number computed by code and every claim backed by an archived run. 
 
 * Measured quality on a fixed 25-case benchmark with a calibrated LLM judge and OpenTelemetry traces. Retrieval tested head-to-head on identical queries. 
 * Crash recovery and approval gates. Least-privilege access with audit trails. 

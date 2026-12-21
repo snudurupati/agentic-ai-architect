@@ -4,10 +4,10 @@ Working notes for AI coding agents in this repo. Single source of truth for agen
 
 ## What this repo is
 
-Two seasons, one evolving agent.
+Two seasons, one measured build.
 
-- **Season 1 (published, frozen):** the 8-week "Data Engineer to AI Architect" learning series. Folders `00_agentic_data_engineer` through `08_graph_substrate_capstone`, plus `cirriculum/`. History, not a working area.
-- **Season 2 (active, Dec 15 2026 - Jan 24 2027):** a 6-week public build of the Season 1 Data Contract Validator agent into an enterprise-ready system, documented as a product. The private motivation (an Applied AI Architect job search informed by the 92-JD research) is spent market input: it shaped the roadmap and is never referenced in any public-facing artifact. Weekly output: 1 video (15-25 min) + 1 LinkedIn post (250-350 words) + 1 interview story.
+- **Season 1 (published, frozen):** the 8-week "Data Engineer to AI Architect" learning series. Folders `00_agentic_data_engineer` through `08_graph_substrate_capstone`, plus `cirriculum/`. History, not a working area. The Season 1 README's "Data Contract Validator" wording is frozen history; Season 2 does not continue that agent (the code never existed; the author ruled 2026-12-21 that Season 2 is its own thing).
+- **Season 2 (active, re-based Dec 22 2026 - Jan 24 2027):** a 6-week public build of the **Metric Trust Auditor** into an enterprise-ready system, documented as a product. Given certified metric definitions and the SQL dashboards actually run, it returns a deterministic verdict per case (OK / DRIFTED / CONFLICTING / MISSING_CONTEXT / INJECTION_FLAG / PII_LEAK), the exact mismatch in cents, cited sources, an explanation, and a drafted repair. Deterministic code owns every number; the model owns only SQL semantic equivalence, explanation, and repair drafts. Public story: BI number trust against dashboards the customer already owns; the words "ontology" and "semantic layer" never appear in public artifacts. The private motivation (Applied AI Architect job search, 92-JD research) is spent market input, never referenced publicly. Weekly output: 1 video (15-25 min) + 1 LinkedIn post (250-350 words) + 1 interview story.
 - The author is a senior data engineer (18+ yrs) with Databricks pre-sales background, building in public. Claim no software-engineering depth that the repo and videos do not show.
 
 ## Public-facing doctrine (mandatory, all public artifacts: READMEs, banners, infographics, brochure, video overlays, posts)
@@ -23,28 +23,29 @@ Start from these paths. Do not search the disk for them.
 
 - Repo root: `/Users/snudurupati/Projects/agentic-ai-architect`.
 - Vault folder (private): `/Users/snudurupati/Vaults/Buddhi/Projects/Applied AI/`.
-- Static plan (authoritative): [APPLIED-AI-ARCHITECT-6WEEK-PLAN.md](/Users/snudurupati/Vaults/Buddhi/Projects/Applied AI/APPLIED-AI-ARCHITECT-6WEEK-PLAN.md). v2, frozen 2026-12-15. Read only the section `Week N` for the active week.
+- Static plan (authoritative): [APPLIED-AI-ARCHITECT-6WEEK-PLAN-V3.md](/Users/snudurupati/Vaults/Buddhi/Projects/Applied AI/APPLIED-AI-ARCHITECT-6WEEK-PLAN-V3.md). v3, approved 2026-12-21 (Metric Trust Auditor). Read only the section `Week N` for the active week. The retired v2 (Data Contract Validator) lives in the vault `archive/`; never execute from it.
 - Plan index: [Plan.md](/Users/snudurupati/Vaults/Buddhi/Projects/Applied AI/Plan.md). Points at the plan; adds nothing.
 - Living record: [Status.md](/Users/snudurupati/Vaults/Buddhi/Projects/Applied AI/Status.md). Newest entry on top. Status.md wins on any conflict with the plan or this file.
-- Evidence for every claim: Stage 1 research brief (92 JDs) [APPLIED-AI-ARCHITECT-BRIEF.md](/Users/snudurupati/Vaults/Buddhi/Projects/Applied AI/APPLIED-AI-ARCHITECT-BRIEF.md), JD CSV `applied-ai-architect-jds.csv`, season diff [SEASON2-ANALYSIS-DIFF.md](/Users/snudurupati/Vaults/Buddhi/Projects/Applied AI/SEASON2-ANALYSIS-DIFF.md).
+- Evidence for every claim: Stage 1 research brief (92 JDs) [APPLIED-AI-ARCHITECT-BRIEF.md](/Users/snudurupati/Vaults/Buddhi/Projects/Applied AI/APPLIED-AI-ARCHITECT-BRIEF.md), JD CSV `applied-ai-architect-jds.csv`, season diff [SEASON2-ANALYSIS-DIFF.md](/Users/snudurupati/Vaults/Buddhi/Projects/Applied AI/SEASON2-ANALYSIS-DIFF.md). V2 use-case research (candidate scoring, golden-set families, fact tables): repo `archive/research/SEASON2-V2-RESEARCH.md`.
+- Retired drafts: repo `archive/` (superseded V1 season2 folders and brochure), vault `archive/` (retired plan v2). Archive folders are read-only history.
 - Per-week work lands in `season2/0N-<slug>/`: `01-infra-evals`, `02-retrieval-evals`, `03-reliability-mcp`, `04-governance`, `05-economics`, `06-presales`. Each with `README.md` (setup + how to run) and `results/` (archived runs: JSON, raw logs, exact commands).
 - Video scripts, blog and LinkedIn drafts: `Season2/WeekN/` folders in the vault folder (create at week close).
 
 ## Environment (verify at first use; do not assume)
 
-- **Generator:** `nvidia/Qwen3.8-Flash-Next-FP4-Local` on the DGX Spark (128GB), served with vLLM using the NVIDIA recipe flag `--language-model-only`, concurrency 8 during eval runs. HF revision hash is pinned in `season2/README.md`; the plan's verify-at-build list governs.
+- **Generator:** `nvidia/Qwen3.8-Flash-Next-FP4-Local` on the DGX Spark (128GB), served with vLLM, concurrency 8 during eval runs. Actual launch args (MTP spec decode, fp8 kv cache, b12x backends; there is no `--language-model-only` in the real launch despite older notes): `season2/01-infra-evals/serving/spark-vllm.md` is the authority. The harness must disable model thinking via `chat_template_kwargs {"enable_thinking": false}` or parse the `reasoning` field. HF revision hash is pinned in `season2/README.md`; the plan's verify-at-build list governs.
 - **Spark access:** ssh alias `Virinchi` (NVIDIA Sync ssh_config, hostname `virinci.local`). The vLLM container is managed by `~/run-vllm.sh` on the Spark; the endpoint API key lives in `~/.vllm_api_key` there, and the Mac-side harness key file is `~/.config/agentic-ai/spark_key` (never committed, never printed).
 - **Judge:** a small NON-Qwen-family instruct model, local on the M5 Pro MacBook (48GB). Family difference from the generator is a hard rule (self-preference bias). Calibrated against 20 hand-labeled cases; agreement archived.
 - **Embeddings + reranker:** small local models on the Mac, revisions pinned.
 - **Cloud baseline:** exactly one cloud model (small/fast tier) used only for baselines and a ~20% judge cross-check sample. No other cloud dependencies.
-- **Databricks Free Edition:** serverless-only, quota-limited. Key verified limits: no GPU serving, no provisioned throughput, AI Search = 1 endpoint / 1 search unit / no Direct Vector Access (Delta Sync only), 1 Lakebase project (scale-to-zero), Apps stop after 24h, no SSO/SCIM, non-commercial only, quota breach shuts compute for the day. See plan header for the source.
+- **Databricks:** author's account (veteran-ex-employee signup, pre-Free-Edition lineage), Free Edition terms apply. Author ruling 2026-12-21: Databricks-first; upgrading to a paid workspace is pre-approved when a needed capability is paywalled, and the paywall itself gets documented as an artifact. Verified Free limits: serverless-only (1 SQL warehouse, 2X-Small), no GPU serving, quota breach shuts compute for the day, Apps stop after 24h, no SSO/SCIM, non-commercial only. Genie Agents / metric views / MCP tiering on Free: the docs are silent, probe empirically in the author's own workspace before claiming anything.
 - Scoring policy: deterministic checks for verdict/classification tasks; LLM judge only for free text.
 - CI (GitHub Actions): unit tests + replay of archived runs + deterministic guardrail and regression checks. **No self-hosted runner on this public repo.** Nightly evals run locally on the Mac (launchd or cron) and commit their results.
 
 ## Layout and conventions
 
 - **Season 1 folders (`00_..08_`, `cirriculum/`) are frozen.** Never edit them. Never move, re-point, or delete the existing `week-*` tags (Season 1 history).
-- Season 2 releases are tagged `v0.1` .. `v1.0` per the plan's week closes. Tags are append-only: never move, re-point, or delete a tag.
+- Season 2 releases are tagged `s2-w1` .. `s2-w6` per the plan's week closes. Tags are append-only: never move, re-point, or delete a tag.
 - `season2/*/results/` is the only source of publishable numbers. No number appears in a video, post, README, or story without its archived run and command behind it.
 - The hypothetical customer (US regulated financial services, sovereign angle) is defined in W1 and must carry a "hypothetical" label in every artifact.
 
@@ -58,15 +59,16 @@ Start from these paths. Do not search the disk for them.
 
 ## Writing style (mandatory, all output)
 
+- The author's voice profile is the authority for anything public-facing (blogs, video scripts, LinkedIn, READMEs, banners, docs): `/Users/snudurupati/Vaults/Buddhi/Projects/Voice-Profile.md`. Read its ground-truth sample before drafting public prose; its anti-pattern list applies to every draft.
 - Lead with the answer. Short bullets. Be brief: the fewest sentences that stay correct.
 - No em dashes in public-facing artifacts (READMEs, notebooks, video scripts, LinkedIn posts). Use a period, a colon, or a comma.
 - Plain technical words. No AI filler ("delve", "leverage" as a verb, "robust", "seamless", "game-changer"), no throat-clearing openers ("In today's post...", "Let's dive in"), no signposted closers ("In conclusion").
 - Spoken lines are the author's own voice; drafts must parse on first hearing. Do not polish drafts into AI flavor; the author rejects that.
 - One question at a time to the author. Push back honestly when they are wasting time.
 
-## Starting a week: the phrase "start week-NN"
+## Starting a week: the phrase "start s2wN"
 
-That phrase means one thing: coach the author through Season 2 week NN. It never means: build the week. Run the boot sequence below on your own; no further setup instructions are needed.
+That phrase (also accepted: "start week-NN") means one thing: coach the author through Season 2 week N. It never means: build the week. Run the boot sequence below on your own; no further setup instructions are needed.
 
 Boot sequence, in this order, before any other action:
 
@@ -74,7 +76,7 @@ Boot sequence, in this order, before any other action:
 2. Read the `Week N` section of the plan (link above). Status.md wins where the two disagree.
 3. Read the previous week's `season2/0(N-1)-*/README.md`: what actually shipped and what it found.
 4. List `season2/*/results/`. Read the archived JSON before claiming anything about a measurement.
-5. Read `git log --oneline -15` and `git tag`. Confirm the expected `v0.N` tag from the last closed week exists.
+5. Read `git log --oneline -15` and `git tag`. Confirm the expected `s2-w(N-1)` tag from the last closed week exists. There is no tag before `s2-w1`; W1 restarts fresh under plan v3.
 6. Check `git status --short`. Report any change to a tagged week's files. Do not revert it on your own.
 
 Then reply with the Week Overview only. The overview is the whole reply. Nothing else.
